@@ -1,10 +1,6 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    --bg-dark-gradient: linear-gradient(180deg, #1B222F 59.13%, #10151E 100%);
-  }
-
   body {
     @apply text-white;
     font-family: 'Inter', sans-serif;
@@ -13,6 +9,52 @@
 
 @layer utilities {
   .bg-dark-gradient {
-    background: var(--bg-dark-gradient); 
+    background: linear-gradient(180deg, #1B222F 59.13%, #10151E 100%); 
+  }
+
+  .border-mint-white {
+    @apply rounded-lg p-[1px] bg-gradient-to-r from-[#7ACC7A] via-[#E5E5E5] to-[#7ACC7A];
+  }
+
+  .dl-mint-white {
+    background-image: linear-gradient(to right, #98FF98, #FFFFFF, #98FF98);
+    background-clip: text;
+    background-origin: border-box;
+     /* background-clip: text; */
+    -webkit-background-clip: text; /* for Safari */
+    color: transparent;
+  }
+
+  .text-mint {
+    color: #6fe5c1;
+  }
+}
+
+@layer components {
+  .blog-card {
+    @apply box-border flex flex-col justify-between items-center p-5 rounded-2xl text-white shadow-lg max-w-md;
+  }
+
+  .tag-container {
+    @apply flex flex-row justify-center items-center 
+  }
+
+  .tag {
+    @apply inline-flex items-center justify-center 
+    px-[5px] py-[5px] gap-[10px] rounded-[10px]
+    text-xs
+    /* border border-solid; */
+  }
+
+  .title {
+    @apply flex flex-col items-start gap-32
+  }
+
+  .btn-gray {
+    @apply flex justify-between items-center
+    border-t border-gray-700
+    bg-gray-800 rounded-xl
+    hover:bg-gray-700
+    text-sm text-white
   }
 }
